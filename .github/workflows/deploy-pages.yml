@@ -20,6 +20,7 @@ jobs:
           rm -rf "$site"; mkdir -p "$site"
           cp index.html styles.css app.js config.js "$site/"
           if [ -f business_dashboard.html ]; then cp business_dashboard.html "$site/business_dashboard.html"; fi
+          if [ -d vendor ]; then mkdir -p "$site/vendor" && cp vendor/* "$site/vendor/"; fi
           curl -fsSL "https://raw.githubusercontent.com/mxthor34/rogue-branch-dashboards/main/dashboards/business_dashboard.html" \
             -o "$site/business_dashboard.html" || true
       - uses: actions/upload-pages-artifact@v3

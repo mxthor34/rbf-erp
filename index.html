@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#123d2b">
+<meta name="description" content="Rogue Branch Farm ERP — tabbed workspace.">
+<title>RBF ERP</title>
+<link rel="stylesheet" href="./styles.css?v=1">
+</head>
+<body>
+<header class="app-header">
+  <div class="app-title">
+    <span class="brand-mark small" aria-hidden="true">RBF</span>
+    <div>
+      <h1>RBF ERP</h1>
+      <p class="muted">Rogue Branch Farm — workspace</p>
+    </div>
+  </div>
+</header>
+
+<nav class="tabs" aria-label="Views">
+  <button type="button" class="tab active" id="tab-dashboard" data-view="dashboard" aria-current="page">Dashboard</button>
+  <button type="button" class="tab" id="tab-production" data-view="production">Production</button>
+</nav>
+
+<main class="app-main">
+  <section id="view-dashboard" class="view" aria-labelledby="dashboard-heading">
+    <div class="view-heading">
+      <div>
+        <h2 id="dashboard-heading">Financial dashboard</h2>
+        <p class="muted">Rogue Branch Farm financial dashboard (cash flow, KPIs, categories). Served from the generated dashboard.</p>
+      </div>
+      <button type="button" id="refresh-dashboard" class="btn btn-secondary">Reload</button>
+    </div>
+    <div class="frame-wrap">
+      <iframe id="dashboard-frame" title="RBF financial dashboard" loading="lazy"></iframe>
+    </div>
+  </section>
+
+  <section id="view-production" class="view hidden" aria-labelledby="production-heading">
+    <div class="view-heading">
+      <div>
+        <h2 id="production-heading">Daily production</h2>
+        <p class="muted">RBF daily production log (PWA).</p>
+      </div>
+    </div>
+    <div class="frame-wrap">
+      <iframe id="production-frame" title="RBF daily production" loading="lazy"></iframe>
+    </div>
+  </section>
+</main>
+
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+<script src="./config.js?v=1"></script>
+<script src="./app.js?v=1"></script>
+</body>
+</html>

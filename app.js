@@ -18,6 +18,8 @@
       var f = document.getElementById('dashboard-frame');
       if (f && !f.getAttribute('src')) f.src = DASHBOARD_URL;
     }
+    var main = document.querySelector('.app-main');
+    if (main) main.classList.toggle('wide', view === 'dashboard');
     if (view === 'production') {
       var p = document.getElementById('production-frame');
       if (!PRODUCTION_URL) {

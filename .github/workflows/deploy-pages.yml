@@ -19,8 +19,9 @@ jobs:
           site="_site"
           rm -rf "$site"; mkdir -p "$site"
           cp index.html styles.css app.js config.js "$site/"
+          if [ -f business_dashboard.html ]; then cp business_dashboard.html "$site/business_dashboard.html"; fi
           curl -fsSL "https://raw.githubusercontent.com/mxthor34/rogue-branch-dashboards/main/dashboards/business_dashboard.html" \
-            -o "$site/business_dashboard.html" || echo "dashboard fetch skipped"
+            -o "$site/business_dashboard.html" || true
       - uses: actions/upload-pages-artifact@v3
         with:
           path: _site

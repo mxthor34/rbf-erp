@@ -21,7 +21,7 @@ jobs:
         run: |
           site="_site"
           rm -rf "$site"; mkdir -p "$site"
-          cp index.html styles.css app.js "$site/"
+          cp index.html styles.css app.js ar.js "$site/"
           if [ -f business_dashboard.html ]; then cp business_dashboard.html "$site/business_dashboard.html"; fi
           if [ -d vendor ]; then mkdir -p "$site/vendor" && cp vendor/* "$site/vendor/"; fi
           curl -fsSL "https://raw.githubusercontent.com/mxthor34/rogue-branch-dashboards/cddf1988c28822b22860c5465913362d6694de63/dashboards/business_dashboard.html" \
